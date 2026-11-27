@@ -48,7 +48,8 @@ availableFrames = [
 	{name:'Multicolored Holo Stamp', src:'/img/frames/m15/new/ub/stamp/m.png', bounds:bounds2},
 	{name:'Artifact Holo Stamp', src:'/img/frames/m15/new/ub/stamp/a.png', bounds:bounds2},
 	{name:'Land Holo Stamp', src:'/img/frames/m15/new/ub/stamp/l.png', bounds:bounds2},
-	{name:'Gray Holo Stamp', src:'/img/frames/m15/new/ub/stamp/gray.png', bounds:bounds2}
+	{name:'Gray Holo Stamp', src:'/img/frames/m15/new/ub/stamp/gray.png', bounds:bounds2},
+	{name:'Gold Holo Stamp', src:'/img/frames/m15/new/ub/stamp/gold.png', bounds:bounds2}
 ];
 //disables/enables the "Load Frame Version" button
 document.querySelector('#loadFrameVersion').disabled = false;

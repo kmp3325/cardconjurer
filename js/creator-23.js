@@ -2778,6 +2778,45 @@ function lockSetSymbolURL() {
 	}
 	localStorage.setItem('lockSetSymbolURL', savedValue);
 }
+function downloadSetSymbol() {
+	if (!setSymbol.src || setSymbol.src === blank.src) {
+		alert('No set symbol loaded. Please load a set symbol first.');
+		return;
+	}
+	
+	var setCode = document.querySelector('#set-symbol-code').value.toLowerCase() || 'unknown';
+	var setRarity = document.querySelector('#set-symbol-rarity').value.toLowerCase().replace('uncommon', 'u').replace('common', 'c').replace('rare', 'r').replace('mythic', 'm') || 'c';
+	
+	// Determine file extension from the source URL
+	var url = setSymbol.src;
+	var extension = 'png'; // default
+	if (url.includes('.svg')) {
+		extension = 'svg';
+	} else if (url.includes('.jpg') || url.includes('.jpeg')) {
+		extension = 'jpg';
+	}
+	
+	// Construct filename
+	var filename = `${setCode}-${setRarity}.${extension}`;
+	
+	// Fetch the image and download it
+	fetch(url)
+		.then(response => response.blob())
+		.then(blob => {
+			var blobUrl = window.URL.createObjectURL(blob);
+			var link = document.createElement('a');
+			link.href = blobUrl;
+			link.download = filename;
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+			window.URL.revokeObjectURL(blobUrl);
+		})
+		.catch(error => {
+			console.error('Error downloading set symbol:', error);
+			alert('Error downloading set symbol. Check console for details.');
+		});
+}
 //WATERMARK TAB
 function uploadWatermark(imageSource, otherParams) {
 	ImageLoadTracker.track(imageSource);
